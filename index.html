@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安心陪伴系统 - 情绪安抚与生命体征联动</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <main class="app">
+    <header class="app-top-bar">
+      <div class="user-profile">
+        <div class="user-avatar">👤</div>
+        <div class="user-info">
+          <span id="userName">访客用户</span>
+          <span class="user-status">在线 · 专业版守护</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="viewReportBtn" class="ghost-btn">📊 情绪档案</button>
+        <button id="switchPersonaBtn" class="accent-btn">🎭 切换陪伴角色</button>
+      </div>
+    </header>
+
+    <header class="hero reveal">
+      <div>
+        <p class="kicker">AI 情绪安抚中枢</p>
+        <h1>安心陪伴系统</h1>
+        <p class="hero-desc">以主动对话安抚为核心，联动生理数据、场景音频、阅读疏导与安全应急，构建全天候心理守护。</p>
+      </div>
+      <div class="hero-status">
+        <div class="status-card">
+          <span>当前情绪</span>
+          <strong id="emotionLabel">稳定放松</strong>
+        </div>
+        <div class="status-card">
+          <span>风险等级</span>
+          <strong id="riskLevel">低风险</strong>
+        </div>
+        <button id="simulateEmergencyBtn" class="danger-btn">模拟高危事件</button>
+      </div>
+    </header>
+
+    <section class="layout">
+      <div class="column left">
+        <article class="card chat-card reveal">
+          <div class="card-head">
+            <h2>1. 主动对话安抚</h2>
+            <span class="pill active">24h 在线</span>
+          </div>
+          <p class="card-tip">系统会根据实时情绪状态主动发起安抚对话，并给出呼吸/休息建议。</p>
+
+          <div id="chatWindow" class="chat-window" aria-live="polite"></div>
+
+          <form id="chatForm" class="chat-input-row">
+            <input id="chatInput" type="text" placeholder="说说你现在的感受，例如：有点焦虑、睡不着" maxlength="80" required />
+            <button type="submit">发送</button>
+          </form>
+        </article>
+
+        <article class="card vitals-card reveal">
+          <div class="card-head">
+            <h2>2. 生理数据感知</h2>
+            <span class="pill">实时模拟</span>
+          </div>
+          <div class="vitals-grid">
+            <div>
+              <p>体温</p>
+              <strong><span id="tempVal">36.6</span> °C</strong>
+            </div>
+            <div>
+              <p>呼吸频率</p>
+              <strong><span id="respVal">16</span> 次/分</strong>
+            </div>
+            <div>
+              <p>心率变异指数</p>
+              <strong><span id="hrvVal">75</span></strong>
+            </div>
+            <div>
+              <p>自评心情</p>
+              <strong><span id="moodScoreVal">82</span>/100</strong>
+            </div>
+          </div>
+
+          <div class="controls">
+            <label for="moodSlider">心情自评分</label>
+            <input id="moodSlider" type="range" min="0" max="100" value="82" />
+          </div>
+
+          <canvas id="trendChart" width="780" height="220" aria-label="生理与情绪趋势图"></canvas>
+        </article>
+      </div>
+
+      <div class="column right">
+        <article class="card scene-card reveal">
+          <div class="card-head">
+            <h2>3. 场景化音频舒缓</h2>
+            <span class="pill">智能推送</span>
+          </div>
+
+          <div class="scene-config">
+            <label>当前位置
+              <select id="locationSelect">
+                <option value="宿舍">宿舍</option>
+                <option value="教学楼">教学楼</option>
+                <option value="图书馆">图书馆</option>
+                <option value="操场">操场</option>
+              </select>
+            </label>
+            <label>当前课表场景
+              <select id="scheduleSelect"></select>
+            </label>
+          </div>
+
+          <div id="audioList" class="recommend-list"></div>
+
+          <div class="player-bar">
+            <p id="nowPlaying">当前播放：未播放</p>
+            <button id="stopAudioBtn" class="ghost-btn">停止播放</button>
+          </div>
+        </article>
+
+        <article class="card reading-card reveal">
+          <div class="card-head">
+            <h2>4. 阅读情绪疏导</h2>
+            <span class="pill">个性推荐</span>
+          </div>
+          <div id="readingList" class="recommend-list"></div>
+          <div class="plan-box">
+            <h3>今晚阅读计划</h3>
+            <ul id="readingPlan"></ul>
+          </div>
+        </article>
+
+        <article class="card safety-card reveal">
+          <div class="card-head">
+            <h2>5. 安全应急保障</h2>
+            <span class="pill warning">联动预警</span>
+          </div>
+          <p id="emergencyHint" class="safe-text">生命体征平稳，系统处于常规监测状态。</p>
+          <div class="contact-box">
+            <p>紧急联系人：<strong>王女士（母亲）</strong></p>
+            <p>联系方式：<strong>138-0000-2222</strong></p>
+   !-- 报告模态框 -->
+  <div id="reportModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>长期情绪档案 (周报)</h2>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="report-body">
+        <div class="report-stat-row">
+          <div class="stat-item">
+            <label>本周情绪均值</label>
+            <strong id="avgMood">78</strong>
+          </div>
+          <div class="stat-item">
+            <label>高压报警次数</label>
+            <strong id="alertCount">2</strong>
+          </div>
+          <div class="stat-item">
+            <label>安抚时长</label>
+            <strong>12.4h</strong>
+          </div>
+        </div>
+        <canvas id="weeklyChart" width="500" height="200"></canvas>
+        <div class="report-insight">
+          <h3>AI 专家建议</h3>
+          <p id="reportInsight">本周您的情绪波动主要集中在周三（专业课期间）。建议在周三下午增加 15 分钟的呼吸放松，并尝试配套的《认知觉醒》深度阅读计划。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 角色切换模态框 -->
+  <div id="personaModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>选择陪伴角色</h2>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="persona-grid">
+        <div class="persona-card active" data-role="default">
+          <div class="persona-icon">🛡️</div>
+          <h3>全能卫士</h3>
+          <p>全天候平衡守护，适合日常所有场景。</p>
+        </div>
+        <div class="persona-card" data-role="study">
+          <div class="persona-icon">📚</div>
+          <h3>学习书童</h3>
+          <p>更严格的专注引导，适合自习与科研。</p>
+        </div>
+        <div class="persona-card" data-role="sleep">
+          <div class="persona-icon">🌙</div>
+          <h3>晚安月亮</h3>
+          <p>极尽温柔的催眠耳语，低频安抚助眠。</p>
+        </div>
+        <div class="persona-card danger" data-role="crisis">
+          <div class="persona-icon">🆘</div>
+          <h3>危机专线</h3>
+          <p>高强度介入，专业心理急救与应急联动。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <       </div>
+          <ul id="eventLog" class="event-log"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <template id="chatTemplate">
+    <div class="msg-row">
+      <div class="avatar"></div>
+      <div class="bubble"></div>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
