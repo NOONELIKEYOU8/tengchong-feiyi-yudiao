@@ -10,39 +10,10 @@ const state = {
   location: "宿舍",
   schedule: "晚自习（19:00-21:00）",
   timeline: [],
-  history: [], // 用于模拟长期情绪档案
   proactiveTimer: null,
   simulateTimer: null,
   emergencyLocked: false,
-  nowPlaying: null,
-  currentPersona: "default"
-};
-
-const personas = {
-  default: {
-    name: "全能卫士",
-    avatar: "🛡️",
-    desc: "全天候平衡守护，适合日常所有场景。",
-    greet: "你好，我是全能卫士。无论什么时候，我都守在你身边。"
-  },
-  study: {
-    name: "学习书童",
-    avatar: "📚",
-    desc: "更严格的专注引导，适合自习与科研。",
-    greet: "准备开始学习了吗？我是你的学习书童，我会帮你隔绝干扰，陪你攻克难题。"
-  },
-  sleep: {
-    name: "晚安月亮",
-    avatar: "🌙",
-    desc: "极尽温柔的催眠耳语，低频安抚助眠。",
-    greet: "嘘... 累了吧？我是晚安月亮。把外面的喧嚣都忘了，我现在带你进入平静的梦乡。"
-  },
-  crisis: {
-    name: "危机专线",
-    avatar: "🆘",
-    desc: "高强度介入，专业心理急救与应急联动。",
-    greet: "我是危机专线。请务必听我指挥，深呼吸。我们一起面对目前的状况，我会一直在线。"
-  }
+  nowPlaying: null
 };
 
 const scheduleOptions = [
@@ -62,12 +33,7 @@ const audioLibrary = [
 ];
 
 const readingLibrary = [
-  { id: "r1", title: "《情绪急救》", type: "电子书", tags: ["紧张焦,
-  // 新增引用
-  viewReportBtn: document.getElementById("viewReportBtn"),
-  switchPersonaBtn: document.getElementById("switchPersonaBtn"),
-  reportModal: document.getElementById("reportModal"),
-  personaModal: document.getElementById("personaModal")虑", "高危预警"], reason: "快速识别焦虑触发点并给出应对动作" },
+  { id: "r1", title: "《情绪急救》", type: "电子书", tags: ["紧张焦虑", "高危预警"], reason: "快速识别焦虑触发点并给出应对动作" },
   { id: "r2", title: "《被讨厌的勇气》", type: "有声书", tags: ["轻度波动", "紧张焦虑"], reason: "通过叙事降低自我苛责，缓解压力" },
   { id: "r3", title: "《呼吸的力量》", type: "电子书", tags: ["轻度波动", "稳定放松"], reason: "适合搭配呼吸训练，维持平稳状态" },
   { id: "r4", title: "《夜间安心故事集》", type: "有声书", tags: ["高危预警", "紧张焦虑"], reason: "睡前低刺激内容，减少反复思虑" },
@@ -131,93 +97,6 @@ function bindEvents() {
   refs.moodSlider.addEventListener("input", () => {
     state.moodScore = Number(refs.moodSlider.value);
     evaluateEmotion();
-
-  // 新增模态框逻辑
-  refs.viewReportBtn.addEventListener("click", () => {
-    openReportModal();
-  });
-
-  refs.switchPersonaBtn.addEventListener("click", () => {
-    refs.personaModal.style.display = "block";
-  });
-
-  document.querySelectorAll(".close-modal").forEach(btn => {
-    btn.onclick = function() {
-      refs.reportModal.style.display = "none";
-      refs.personaModal.style.display = "none";
-    }
-  });
-
-  window.onclick = function(event) {
-    if (event.target == refs.reportModal) refs.reportModal.style.display = "none";
-    if (event.target == refs.personaModal) refs.personaModal.style.display = "none";
-  }
-
-  document.querySelectorAll(".persona-card").forEach(card => {
-    card.addEventListener("click", () => {
-      document.querySelectorAll(".persona-card").forEach(c => c.classList.remove("active"));
-      card.classList.add("active");
-      const role = card.dataset.role;
-      switchPersona(role);
-      setTimeout(() => {
-        refs.personaModal.style.display = "none";
-      }, 300);
-    });
-  });
-}
-
-function openReportModal() {
-  refs.reportModal.style.display = "block";
-  // 生成一些随机历史数据
-  const mockHistory = Array.from({length: 7}, () => 65 + Math.random() * 30);
-  renderWeeklyChart(mockHistory);
-  document.getElementById("avgMood").textContent = (mockHistory.reduce((a, b) => a + b) / 7).toFixed(0);
-}
-
-function renderWeeklyChart(data) {
-  const canvas = document.getElementById("weeklyChart");
-  const ctx = canvas.getContext("2d");
-  const w = canvas.width;
-  const h = canvas.height;
-  ctx.clearRect(0, 0, w, h);
-
-  ctx.strokeStyle = "#2f8f8b";
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  data.forEach((val, i) => {
-    const x = 50 + i * (w - 100) / 6;
-    const y = h - 30 - (val / 100) * (h - 60);
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  });
-  ctx.stroke();
-
-  // 画点和标签
-  const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-  ctx.fillStyle = "#6f5f57";
-  ctx.font = "12px sans-serif";
-  data.forEach((val, i) => {
-    const x = 50 + i * (w - 100) / 6;
-    const y = h - 30 - (val / 100) * (h - 60);
-    ctx.beginPath();
-    ctx.arc(x, y, 4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillText(days[i], x - 10, h - 10);
-  });
-}
-
-function switchPersona(role) {
-  state.currentPersona = role;
-  const p = personas[role];
-  pushChat("ai", `[已切换至 ${p.name}] ${p.greet}`);
-  
-  // 修改 UI 背景氛围 (例如危机模式变红)
-  if (role === "crisis") {
-    document.body.style.filter = "saturate(1.2) contrast(1.1)";
-    state.moodScore = 40; // 模拟危机模式自动调低基准
-  } else {
-    document.body.style.filter = "none";
-  }
     renderAll();
   });
 

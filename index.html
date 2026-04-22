@@ -15,20 +15,6 @@
   <div class="bg-orb orb-3"></div>
 
   <main class="app">
-    <header class="app-top-bar">
-      <div class="user-profile">
-        <div class="user-avatar">👤</div>
-        <div class="user-info">
-          <span id="userName">访客用户</span>
-          <span class="user-status">在线 · 专业版守护</span>
-        </div>
-      </div>
-      <div class="top-actions">
-        <button id="viewReportBtn" class="ghost-btn">📊 情绪档案</button>
-        <button id="switchPersonaBtn" class="accent-btn">🎭 切换陪伴角色</button>
-      </div>
-    </header>
-
     <header class="hero reveal">
       <div>
         <p class="kicker">AI 情绪安抚中枢</p>
@@ -148,70 +134,7 @@
           <div class="contact-box">
             <p>紧急联系人：<strong>王女士（母亲）</strong></p>
             <p>联系方式：<strong>138-0000-2222</strong></p>
-   !-- 报告模态框 -->
-  <div id="reportModal" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2>长期情绪档案 (周报)</h2>
-        <button class="close-modal">&times;</button>
-      </div>
-      <div class="report-body">
-        <div class="report-stat-row">
-          <div class="stat-item">
-            <label>本周情绪均值</label>
-            <strong id="avgMood">78</strong>
           </div>
-          <div class="stat-item">
-            <label>高压报警次数</label>
-            <strong id="alertCount">2</strong>
-          </div>
-          <div class="stat-item">
-            <label>安抚时长</label>
-            <strong>12.4h</strong>
-          </div>
-        </div>
-        <canvas id="weeklyChart" width="500" height="200"></canvas>
-        <div class="report-insight">
-          <h3>AI 专家建议</h3>
-          <p id="reportInsight">本周您的情绪波动主要集中在周三（专业课期间）。建议在周三下午增加 15 分钟的呼吸放松，并尝试配套的《认知觉醒》深度阅读计划。</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 角色切换模态框 -->
-  <div id="personaModal" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2>选择陪伴角色</h2>
-        <button class="close-modal">&times;</button>
-      </div>
-      <div class="persona-grid">
-        <div class="persona-card active" data-role="default">
-          <div class="persona-icon">🛡️</div>
-          <h3>全能卫士</h3>
-          <p>全天候平衡守护，适合日常所有场景。</p>
-        </div>
-        <div class="persona-card" data-role="study">
-          <div class="persona-icon">📚</div>
-          <h3>学习书童</h3>
-          <p>更严格的专注引导，适合自习与科研。</p>
-        </div>
-        <div class="persona-card" data-role="sleep">
-          <div class="persona-icon">🌙</div>
-          <h3>晚安月亮</h3>
-          <p>极尽温柔的催眠耳语，低频安抚助眠。</p>
-        </div>
-        <div class="persona-card danger" data-role="crisis">
-          <div class="persona-icon">🆘</div>
-          <h3>危机专线</h3>
-          <p>高强度介入，专业心理急救与应急联动。</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <       </div>
           <ul id="eventLog" class="event-log"></ul>
         </article>
       </div>
